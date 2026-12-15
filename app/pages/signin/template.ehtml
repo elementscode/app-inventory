@@ -74,7 +74,7 @@ function onUseLogin(form: SigninForm, login: DemoLogin) {
                 <Input type="email"
                        name="email"
                        value={form.email}
-                       placeholder="you@pallethaven.shop"
+                       placeholder="you@example.com"
                        attrs={{ autocomplete: "email", autocapitalize: "none", spellcheck: "false" }} />
               </Field>
 

@@ -1,8 +1,8 @@
 -- seed demo data: two logins, three suppliers, forty products, four orders
 
 insert into users (email, name, role, passwordHash) values
-  ('maya@pallethaven.shop', 'Maya Okafor', 'manager', crypt('pallet-demo', genSalt('bf', 12))),
-  ('leo@pallethaven.shop', 'Leo Park', 'staff', crypt('pallet-demo', genSalt('bf', 12)));
+  ('maya@example.com', 'Maya Okafor', 'manager', crypt('pallet-demo', genSalt('bf', 12))),
+  ('leo@example.com', 'Leo Park', 'staff', crypt('pallet-demo', genSalt('bf', 12)));
 
 insert into suppliers (name, contactName, email) values
   ('Cedar & Pine Home Goods', 'Hannah Cole', 'orders@cedarpine.example'),

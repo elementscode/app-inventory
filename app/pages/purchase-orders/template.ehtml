@@ -132,7 +132,7 @@ function hiddenColumns(width: Width): string[] {
   private release: () => void = () => {},
 )>
   <head>
-    <title>Purchase orders · Pallethaven</title>
+    <title>Purchase orders · Inventory</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

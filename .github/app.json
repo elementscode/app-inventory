@@ -1,0 +1,86 @@
+{
+  "app": "pallethaven",
+  "slug": "inventory",
+  "name": "Inventory",
+  "kind": "inventory system",
+  "lede": "An open source inventory system for a small shop or warehouse, with a stock list, a movement history for each product, supplier records and purchase orders. You customize the inventory system with your AI agent as your business needs change.",
+  "features": [
+    {
+      "title": "Stock list",
+      "text": "Every product shows its SKU, supplier, cost, quantity on hand and reorder point. Tabs and a search box narrow the list to low stock or to one SKU, product or supplier."
+    },
+    {
+      "title": "Stock counts",
+      "text": "Staff record a count, damage or a sale on a product page. The page shows the new quantity before the change is saved."
+    },
+    {
+      "title": "Movement history",
+      "text": "Each product keeps every change to its quantity with the date, the reason, the amount and the person who made it."
+    },
+    {
+      "title": "Purchase orders",
+      "text": "A manager drafts an order for a supplier, adds lines and sends it. The supplier receives the order by email."
+    },
+    {
+      "title": "Receiving",
+      "text": "Staff receive an order line by line. The order moves from sent to partly received to received, and each product's quantity goes up."
+    },
+    {
+      "title": "Low stock digest",
+      "text": "Every morning at 7am each manager receives an email that lists the products at or under their reorder point."
+    }
+  ],
+  "shots": [
+    {
+      "key": "stock",
+      "label": "Stock",
+      "text": "The product list with counts for products, low stock, out of stock and stock value at cost, and a status on each row."
+    },
+    {
+      "key": "orders",
+      "label": "Purchase orders",
+      "text": "Each purchase order with its supplier, status, total and how many units have arrived."
+    },
+    {
+      "key": "order",
+      "label": "Order",
+      "text": "One purchase order with its progress from draft to received and a Receive button on each open line."
+    },
+    {
+      "key": "product",
+      "label": "Product",
+      "text": "One product with its quantity, its reorder point, a form to adjust stock and the movement history."
+    }
+  ],
+  "requests": [
+    "Add a barcode field to each product, and let me find a product by typing a barcode in the search box.",
+    "Add a warehouse location to each product, such as an aisle and a shelf, and show it on the stock list.",
+    "Show the stock value at cost for each supplier on the suppliers page."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "Products, stock movements and purchase orders update on every open screen when one person changes them."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Manager and staff accounts. Staff count and receive stock, and managers also edit products and create orders."
+    },
+    {
+      "title": "Jobs and cron",
+      "text": "A background job emails each purchase order to its supplier, and a schedule runs the low stock digest every day at 7am."
+    },
+    {
+      "title": "Email",
+      "text": "The purchase order email for the supplier and the low stock email for each manager."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly, such as the functions that adjust stock and receive an order line."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample data, and the build applies each file."
+    }
+  ]
+}

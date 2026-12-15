@@ -18,7 +18,7 @@ export class SendPurchaseOrderJob extends Job<SendPurchaseOrderJobFields> {
 
     email({
       to: order.supplierEmail,
-      subject: `Purchase order ${poNumber(order.number)} from Pallethaven`,
+      subject: `Purchase order ${poNumber(order.number)} from Inventory`,
       body: new PurchaseOrderEmail({ order }),
     });
   }

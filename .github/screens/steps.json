@@ -1,0 +1,63 @@
+{
+  "base": "http://localhost:4136",
+  "out": "/Users/cmather/elements/projects/demos/_shots/inventory",
+  "debugPort": 9436,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "type": "input[name=email]",
+      "text": "maya@pallethaven.shop"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "pallet-demo"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "goto": "/"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "stock"
+    },
+    {
+      "goto": "/purchase-orders"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "orders"
+    },
+    {
+      "eval": "[...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='PO-1002').click()"
+    },
+    {
+      "wait": 1800
+    },
+    {
+      "shot": "order"
+    },
+    {
+      "eval": "document.querySelector('a.row-link[href^=\"/products/\"]').click()"
+    },
+    {
+      "wait": 1800
+    },
+    {
+      "shot": "product"
+    }
+  ]
+}

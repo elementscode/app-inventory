@@ -36,7 +36,7 @@ import { LowStockRow } from "#app/shared/services/inventory";
       <p><a href="/?filter=low">Open the low stock list</a> to start a purchase order.</p>
 
       <div class="email-footer">
-        <p>Pallethaven inventory · sent every morning at 7am</p>
+        <p>Inventory · sent every morning at 7am</p>
       </div>
     </div>
   </body>

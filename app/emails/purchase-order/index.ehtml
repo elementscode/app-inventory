@@ -11,7 +11,7 @@ import { PurchaseOrderSummary, poNumber } from "#app/shared/services/purchasing"
   <body class="email purchase-order">
     <div class="email-wrap">
       <p class="po-eyebrow">Purchase order {poNumber(order.number)}</p>
-      <h1>Order from Pallethaven</h1>
+      <h1>Order from Inventory</h1>
       <p>Hello {order.supplierContact || order.supplierName},</p>
       <p>
         Please supply the items below. Reply to this email to confirm the
@@ -45,10 +45,10 @@ import { PurchaseOrderSummary, poNumber } from "#app/shared/services/purchasing"
         </tfoot>
       </table>
 
-      <p>Thank you,<br>{order.createdByName}<br>Pallethaven</p>
+      <p>Thank you,<br>{order.createdByName}<br>Inventory</p>
 
       <div class="email-footer">
-        <p>Pallethaven purchasing · {poNumber(order.number)} · {order.lines.length} lines</p>
+        <p>Inventory purchasing · {poNumber(order.number)} · {order.lines.length} lines</p>
       </div>
     </div>
   </body>

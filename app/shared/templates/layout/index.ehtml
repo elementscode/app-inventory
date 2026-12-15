@@ -16,13 +16,10 @@ function onSignout() {
       <div class="topbar-inner">
         <a class="brand row" href="/">
           <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="11" rx="1.5" fill="currentColor"/>
-            <rect x="2" y="15.5" width="20" height="2" rx="0.8" fill="currentColor"/>
-            <rect x="3" y="17.5" width="3" height="3" fill="currentColor"/>
-            <rect x="10.5" y="17.5" width="3" height="3" fill="currentColor"/>
-            <rect x="18" y="17.5" width="3" height="3" fill="currentColor"/>
+            <rect width="24" height="24" rx="4.5" fill="currentColor"/>
+            <path d="M9.5 6.6 L15.1 12 L9.5 17.4" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           </svg>
-          Pallethaven
+          Inventory
         </a>
 
         <nav class="topnav row" aria-label="Sections">

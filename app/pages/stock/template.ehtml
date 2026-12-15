@@ -178,7 +178,7 @@ function rowTone(row: Product): string {
   private release: () => void = () => {},
 )>
   <head>
-    <title>Stock · Pallethaven</title>
+    <title>Stock · Inventory</title>
     <meta name="description" content="Stock levels">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

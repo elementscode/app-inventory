@@ -166,7 +166,7 @@ function productOptions(products: LiveView<Product>, lines: LiveView<PoLine>, or
   private add: AddForm = { productId: "", quantity: 1, error: "" },
 )>
   <head>
-    <title>{orders.at(0) ? poNumber(orders.at(0)!.number) : "Purchase order"} · Pallethaven</title>
+    <title>{orders.at(0) ? poNumber(orders.at(0)!.number) : "Purchase order"} · Inventory</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

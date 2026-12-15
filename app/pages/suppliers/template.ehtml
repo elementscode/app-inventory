@@ -108,7 +108,7 @@ function openCount(orders: LiveView<PurchaseOrder>, id: string): number {
   private form: SupplierForm = blankForm(),
 )>
   <head>
-    <title>Suppliers · Pallethaven</title>
+    <title>Suppliers · Inventory</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

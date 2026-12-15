@@ -147,7 +147,7 @@ function markPercent(p: Product): number {
   private edit: EditForm = { open: false, name: "", supplierId: "", cost: "", reorderPoint: 0, error: "" },
 )>
   <head>
-    <title>{products.at(0)?.name ?? "Product"} · Pallethaven</title>
+    <title>{products.at(0)?.name ?? "Product"} · Inventory</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

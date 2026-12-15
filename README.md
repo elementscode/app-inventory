@@ -1,89 +1,33 @@
-![Inventory with purchase orders, built by Claude Code on Elements: the stock list with 40 products, low-stock and out-of-stock counts, stock value at cost, and Low and In stock status pills.](https://elements.dev/demos/01a0f3a8-b040-7715-93c5-0e3201d37782/poster?v=efd1183ca526)
+![Inventory: The product list with counts for products, low stock, out of stock and stock value at cost, and a status on each row.](.github/inventory.png)
 
-# Build your own inventory system
+# Inventory
 
-This repo is an finished inventory system, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
+An open source inventory system for a small shop or warehouse, with a stock list, a movement history for each product, supplier records and purchase orders. Use the inventory system as it is, or ask an AI agent such as Claude Code for each change your business needs.
 
-Stock levels with low-stock flags and movement history, purchase orders emailed to suppliers and received line by line, all live. The [demo page](https://elements.dev/demos/01a0f3a8-b040-7715-93c5-0e3201d37782) has the prompt that built this app. The source is MIT licensed.
+**[Run the inventory system on your machine](https://elements.dev/apps/inventory)**
 
-## Run it on your machine
+The app's code is open source and MIT licensed. You pay for the Elements tooling, and a free trial gets you started. Need help? Write to hello@elements.dev.
 
-Use a terminal or VS Code. Both end with your own copy of this app running.
+## Features
 
-### Terminal
+- **Stock list.** Every product shows its SKU, supplier, cost, quantity on hand and reorder point. Tabs and a search box narrow the list to low stock or to one SKU, product or supplier.
+- **Stock counts.** Staff record a count, damage or a sale on a product page. The page shows the new quantity before the change is saved.
+- **Movement history.** Each product keeps every change to its quantity with the date, the reason, the amount and the person who made it.
+- **Purchase orders.** A manager drafts an order for a supplier, adds lines and sends it. The supplier receives the order by email.
+- **Receiving.** Staff receive an order line by line. The order moves from sent to partly received to received, and each product's quantity goes up.
+- **Low stock digest.** Every morning at 7am each manager receives an email that lists the products at or under their reorder point.
 
-Paste this into a terminal. It installs Elements, creates your copy of this app and starts it.
+## Elements
 
-macOS and Linux:
+You continue building the inventory system with your own AI agent and the Elements tooling.
 
-```bash
-curl -fsSL "https://elements.dev/install?create=pallethaven&scaffold=demo-pallethaven" | sh
-```
+Elements is a build server, full stack framework, Postgres database and deployment, engineered as one system. This inventory system is built with these parts of Elements:
 
-Windows, in PowerShell:
+- **Live tables.** Products, stock movements and purchase orders update on every open screen when one person changes them.
+- **Sign-in and sessions.** Manager and staff accounts. Staff count and receive stock, and managers also edit products and create orders.
+- **Jobs and cron.** A background job emails each purchase order to its supplier, and a schedule runs the low stock digest every day at 7am.
+- **Email.** The purchase order email for the supplier and the low stock email for each manager.
+- **RPC functions.** The browser calls server functions directly, such as the functions that adjust stock and receive an order line.
+- **Migrations.** SQL files define the tables and the sample data, and the build applies each file.
 
-```powershell
-irm "https://elements.dev/install.ps1?create=pallethaven&scaffold=demo-pallethaven" | iex
-```
-
-If Elements is already installed:
-
-```bash
-elements create pallethaven -scaffold=elementscode/demo-pallethaven
-cd pallethaven
-elements start
-```
-
-### VS Code
-
-**1. Install Elements.** In VS Code, choose Terminal › New Terminal from the menu, paste the command for your system and press Enter.
-
-macOS and Linux:
-
-```bash
-curl -fsSL https://elements.dev/install | sh
-```
-
-Windows:
-
-```powershell
-irm https://elements.dev/install.ps1 | iex
-```
-
-**2. Create your copy of this app.** Still in VS Code, open the command palette (Shift+Command+P on a Mac, Ctrl+Shift+P on Windows and Linux), type `new app`, select **Elements: New App** and press Enter. Paste this into the name box and press Enter:
-
-```text
-pallethaven -scaffold=elementscode/demo-pallethaven
-```
-
-Your copy of this app opens in VS Code with a terminal and Claude Code on the left.
-
-**3. Start your app.** Paste this into that VS Code terminal and press Enter:
-
-```bash
-elements start
-```
-
-Your app opens in VS Code's browser.
-
-The [getting started guide](https://elements.dev/start) shows each step with screenshots. Need help? Write to hello@elements.dev.
-
-## How it's built
-
-Pallethaven needed stock counts that change as people work, a history behind every number, purchase orders sent to suppliers by email, receiving line by line and a morning list of what to reorder. Each of those is a part of Elements, so the agent spent its 19 minutes on the shop itself.
-
-- **Live stock and orders.** Products, stock movements, purchase orders and their lines are LiveTables. When a delivery is received, the stock list, the product's history and the order's status update on every open screen.
-
-- **A history behind every number.** Every change to a count goes through one function that adjusts the stock and records why: a count, damage, a sale or a receipt against a purchase order.
-
-- **Purchase orders by email.** Sending an order marks it sent and queues a job in the same transaction, so the supplier's email goes out once the order is saved as sent. Staff then receive it line by line, and the order moves to partly or fully received.
-
-- **A morning digest.** A one-line cron schedule runs a job at 7am that emails each manager the products at or under their reorder point.
-
-- **Server calls as function calls.** Creating orders, adding lines, receiving stock and editing products call server functions straight from the page with `@rpc`.
-
-- **Data and roles from SQL.** Migrations define the shop and seed two logins, three suppliers, forty products and four orders, one in each status. Sessions and roles let staff count and receive stock and give managers the orders and product edits.
-
-## Why Elements
-
-Elements is an integrated full-stack app framework and a project server. The project server checks the agent's work as it builds: it type-checks the server and browser code, analyzes the program, applies migrations and runs the tests, then reports the results to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.
+The build server checks the agent's work as the agent builds: it type checks the server and browser code, applies migrations and reports each error to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.

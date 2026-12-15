@@ -246,7 +246,7 @@ function markPercent(p: Product): number {
                     <NativeSelect value={edit.supplierId} block options={suppliers.map((s) => ({ value: s.id, label: s.name }))} />
                   </Field>
                   <Field label="Unit cost" required>
-                    <Input value={edit.cost} attrs={{ inputmode: "decimal" }} />
+                    <Input value={edit.cost} inputmode="decimal" />
                   </Field>
                   <Field label="Reorder point">
                     <NumberInput value={edit.reorderPoint} min={0} />

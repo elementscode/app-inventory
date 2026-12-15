@@ -147,7 +147,7 @@ function hiddenColumns(width: Width): string[] {
           <form e:if={session.get("role") === "manager"} class="new-po row" onsubmit={() => onCreate(form)}>
             <NativeSelect value={form.supplierId}
                           options={supplierOptions(suppliers, products)}
-                          attrs={{ "aria-label": "Supplier for the new order" }} />
+                          aria-label="Supplier for the new order" />
             <Button type="submit" variant="primary" loading={form.busy}>New order</Button>
           </form>
         </div>

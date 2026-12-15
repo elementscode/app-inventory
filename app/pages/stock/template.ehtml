@@ -203,7 +203,7 @@ function rowTone(row: Product): string {
               <Alert e:if={form.error} variant="danger" description={form.error} />
               <div class="product-grid">
                 <Field label="SKU" required>
-                  <Input value={form.sku} placeholder="CP-1014" attrs={{ autocapitalize: "characters", spellcheck: "false" }} />
+                  <Input value={form.sku} placeholder="CP-1014" autocapitalize="characters" spellcheck="false" />
                 </Field>
                 <Field label="Name" required>
                   <Input value={form.name} placeholder="Linen Apron" />
@@ -212,7 +212,7 @@ function rowTone(row: Product): string {
                   <NativeSelect value={form.supplierId} block options={suppliers.map((s) => ({ value: s.id, label: s.name }))} />
                 </Field>
                 <Field label="Unit cost" required>
-                  <Input value={form.cost} placeholder="12.50" attrs={{ inputmode: "decimal" }} />
+                  <Input value={form.cost} placeholder="12.50" inputmode="decimal" />
                 </Field>
                 <Field label="On hand">
                   <NumberInput value={form.onHand} min={0} />
@@ -260,7 +260,7 @@ function rowTone(row: Product): string {
                    type="search"
                    value={state.search}
                    placeholder="Search SKU, product or supplier"
-                   attrs={{ "aria-label": "Search products" }} />
+                   aria-label="Search products" />
           </div>
 
           <DataTable data={visible(products, state)}

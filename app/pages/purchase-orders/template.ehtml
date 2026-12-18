@@ -2,7 +2,7 @@ import "./style.css";
 import { LiveView, redirect, session } from "@elements/app";
 import { Alert } from "@elements/ui/alert";
 import { Button } from "@elements/ui/button";
-import { DataTable, DataTableColumn } from "@elements/ui/data-table";
+import { DataGrid, dataTable, Column } from "@elements/ui/data-grid";
 import { Empty } from "@elements/ui/empty";
 import { NativeSelect } from "@elements/ui/native-select";
 import { Tabs, TabsList, TabsTrigger } from "@elements/ui/tabs";
@@ -73,35 +73,34 @@ function onCreate(form: NewOrder) {
   }
 }
 
-function columns(width: Width): DataTableColumn[] {
+function columns(width: Width): Column<PurchaseOrder>[] {
   return [
     {
       id: "order",
       header: "Order",
       rowHeader: true,
-      value: (row) => poNumber((row as PurchaseOrder).number),
+      value: (row) => poNumber(row.number),
       cell: (row) => ({
-        text: poNumber((row as PurchaseOrder).number),
-        href: `/purchase-orders/${(row as PurchaseOrder).id}`,
+        text: poNumber(row.number),
+        href: `/purchase-orders/${row.id}`,
         mono: true,
-        description: width === "wide" ? undefined : (row as PurchaseOrder).supplierName,
+        description: width === "wide" ? undefined : row.supplierName,
       }),
     },
     { key: "supplierName", header: "Supplier" },
     {
       id: "status",
       header: "Status",
-      value: (row) => STATUS_LABELS[(row as PurchaseOrder).status],
-      cell: (row) => ({ text: STATUS_LABELS[(row as PurchaseOrder).status], tone: statusVariant((row as PurchaseOrder).status) }),
+      value: (row) => STATUS_LABELS[row.status],
+      cell: (row) => ({ text: STATUS_LABELS[row.status], tone: statusVariant(row.status) }),
     },
     { key: "lineCount", header: "Lines", type: "number" },
-    { id: "total", header: "Total", align: "end", value: (row) => formatMoney((row as PurchaseOrder).totalCents) },
+    { id: "total", header: "Total", align: "end", value: (row) => formatMoney(row.totalCents) },
     {
       id: "received",
       header: "Received",
-      cell: (row) => {
-        let o = row as PurchaseOrder;
-
+      value: (o) => o.status === "draft" ? "Not sent" : `${o.unitsReceived}/${o.unitsOrdered}`,
+      cell: (o) => {
         if (o.status === "draft") {
           return { text: "Not sent", muted: true };
         }
@@ -112,8 +111,8 @@ function columns(width: Width): DataTableColumn[] {
     {
       id: "created",
       header: "Created",
-      value: (row) => formatDay((row as PurchaseOrder).createdAt),
-      cell: (row) => ({ text: formatDay((row as PurchaseOrder).createdAt), description: (row as PurchaseOrder).createdByName }),
+      value: (row) => formatDay(row.createdAt),
+      cell: (row) => ({ text: formatDay(row.createdAt), description: row.createdByName }),
     },
   ];
 }
@@ -165,20 +164,18 @@ function hiddenColumns(width: Width): string[] {
             </Tabs>
           </div>
 
-          <DataTable data={visible(orders, state.filter)}
-                     columns={columns(viewport.width)}
-                     label="Purchase orders"
-                     rowId={(row) => (row as PurchaseOrder).id}
-                     hidden={hiddenColumns(viewport.width)}
-                     toolbar={false}
-                     footer={false}
-                     pagination={false}
-                     sortable={false}
-                     columnMenu={false}
-                     resizable={false}
-                     reorderable={false}>
+          <DataGrid label="Purchase orders"
+                    table={dataTable(visible(orders, state.filter), { columns: columns(viewport.width) })}
+                    hidden={hiddenColumns(viewport.width)}
+                    toolbar={false}
+                    footer={false}
+                    pagination={false}
+                    sortable={false}
+                    columnMenu={false}
+                    resizable={false}
+                    reorderable={false}>
             <Empty slot="empty" title={`No ${state.filter === "all" ? "" : filterLabel(state.filter).toLowerCase()} orders.`} />
-          </DataTable>
+          </DataGrid>
         </div>
       </div>
     </Layout>

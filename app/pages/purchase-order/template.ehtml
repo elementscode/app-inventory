@@ -328,7 +328,7 @@ function productOptions(products: LiveView<Product>, lines: LiveView<PoLine>, or
                    buttons="none"
                    min={1}
                    value={state.quantity}
-                   attrs={{ "aria-label": `Quantity of ${line.name}` }}
+                   aria-label={`Quantity of ${line.name}`}
                    onValueCommit={() => onSetQuantity(state, line)} />
       <span e:else>{line.quantityOrdered}</span>
     </TableCell>
@@ -351,7 +351,7 @@ function productOptions(products: LiveView<Product>, lines: LiveView<PoLine>, or
                      min={1}
                      max={line.quantityOrdered - line.quantityReceived}
                      value={state.quantity}
-                     attrs={{ "aria-label": `Units of ${line.name} to receive` }} />
+                     aria-label={`Units of ${line.name} to receive`} />
         <Button type="submit" size="sm">Receive</Button>
       </form>
     </TableCell>

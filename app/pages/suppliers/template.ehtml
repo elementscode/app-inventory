@@ -187,7 +187,7 @@ function openCount(orders: LiveView<PurchaseOrder>, id: string): number {
           <Input value={form.contactName} placeholder="Who you order from" />
         </Field>
         <Field label="Email" required>
-          <Input type="email" value={form.email} attrs={{ autocapitalize: "none", spellcheck: "false" }} />
+          <Input type="email" value={form.email} autocapitalize="none" spellcheck="false" />
         </Field>
       </div>
     </CardContent>

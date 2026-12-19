@@ -3,7 +3,7 @@ import { LiveView, redirect, session } from "@elements/app";
 import { Alert } from "@elements/ui/alert";
 import { Button } from "@elements/ui/button";
 import { Card, CardContent, CardFooter } from "@elements/ui/card";
-import { DataTable, DataTableColumn } from "@elements/ui/data-table";
+import { DataGrid, dataTable, Column } from "@elements/ui/data-grid";
 import { Empty } from "@elements/ui/empty";
 import { Field } from "@elements/ui/field";
 import { Input } from "@elements/ui/input";
@@ -113,9 +113,9 @@ function stockTone(p: Product): "danger" | "warning" | "success" {
   return isLow(p) ? "warning" : "success";
 }
 
-function columns(width: Width): DataTableColumn[] {
+function columns(width: Width): Column<Product>[] {
   return [
-    { key: "sku", header: "SKU", cell: (row) => ({ text: (row as Product).sku, mono: true, muted: true }) },
+    { key: "sku", header: "SKU", cell: (row) => ({ text: row.sku, mono: true, muted: true }) },
     {
       key: "name",
       header: "Product",
@@ -123,21 +123,21 @@ function columns(width: Width): DataTableColumn[] {
       wrap: true,
       size: phone(width, 98),
       cell: (row) => ({
-        text: (row as Product).name,
-        href: `/products/${(row as Product).id}`,
-        description: width === "phone" ? (row as Product).sku : undefined,
+        text: row.name,
+        href: `/products/${row.id}`,
+        description: width === "phone" ? row.sku : undefined,
       }),
     },
     { key: "supplierName", header: "Supplier" },
-    { id: "cost", header: "Cost", align: "end", value: (row) => formatMoney((row as Product).costCents) },
+    { id: "cost", header: "Cost", align: "end", value: (row) => formatMoney(row.costCents) },
     { key: "onHand", header: "On hand", type: "number", size: phone(width, 80) },
     { key: "reorderPoint", header: "Reorder at", type: "number", size: phone(width, 93) },
     {
       id: "status",
       header: "Status",
       size: phone(width, 87),
-      value: (row) => stockLabel(row as Product),
-      cell: (row) => ({ text: stockLabel(row as Product), tone: stockTone(row as Product) }),
+      value: stockLabel,
+      cell: (row) => ({ text: stockLabel(row), tone: stockTone(row) }),
     },
   ];
 }
@@ -203,7 +203,7 @@ function rowTone(row: Product): string {
               <Alert e:if={form.error} variant="danger" description={form.error} />
               <div class="product-grid">
                 <Field label="SKU" required>
-                  <Input value={form.sku} placeholder="CP-1014" attrs={{ autocapitalize: "characters", spellcheck: "false" }} />
+                  <Input value={form.sku} placeholder="CP-1014" autocapitalize="characters" spellcheck="false" />
                 </Field>
                 <Field label="Name" required>
                   <Input value={form.name} placeholder="Linen Apron" />
@@ -212,7 +212,7 @@ function rowTone(row: Product): string {
                   <NativeSelect value={form.supplierId} block options={suppliers.map((s) => ({ value: s.id, label: s.name }))} />
                 </Field>
                 <Field label="Unit cost" required>
-                  <Input value={form.cost} placeholder="12.50" attrs={{ inputmode: "decimal" }} />
+                  <Input value={form.cost} placeholder="12.50" inputmode="decimal" />
                 </Field>
                 <Field label="On hand">
                   <NumberInput value={form.onHand} min={0} />
@@ -260,25 +260,22 @@ function rowTone(row: Product): string {
                    type="search"
                    value={state.search}
                    placeholder="Search SKU, product or supplier"
-                   attrs={{ "aria-label": "Search products" }} />
+                   aria-label="Search products" />
           </div>
 
-          <DataTable data={visible(products, state)}
-                     columns={columns(viewport.width)}
-                     hidden={hiddenColumns(viewport.width)}
-                     label="Stock"
-                     rowId={(row) => (row as Product).id}
-                     rowTone={(row) => rowTone(row as Product)}
-                     toolbar={false}
-                     footer={false}
-                     pagination={false}
-                     sortable={false}
-                     columnMenu={false}
-                     resizable={false}
-                     reorderable={false}>
+          <DataGrid label="Stock"
+                    table={dataTable(visible(products, state), { columns: columns(viewport.width), rowTone })}
+                    hidden={hiddenColumns(viewport.width)}
+                    toolbar={false}
+                    footer={false}
+                    pagination={false}
+                    sortable={false}
+                    columnMenu={false}
+                    resizable={false}
+                    reorderable={false}>
             <Empty slot="empty"
                    title={state.filter === "low" && !state.search ? "Nothing is at or under its reorder point." : "No products match that search."} />
-          </DataTable>
+          </DataGrid>
         </div>
       </div>
     </Layout>
